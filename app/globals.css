@@ -1,42 +1,382 @@
+/* ---------------------------------------
+   ØRESUND PARTNERS – GLOBAL DASHBOARD CSS
+   --------------------------------------- */
+
+/* ---------- GLOBAL VARIABLES ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font: "Inter", system-ui, sans-serif;
+
+  --bg: #f3f4f6;
+  --white: #ffffff;
+
+  --primary: #000000;
+  --primary-soft:#242424;
+  --primary-bg: #e8f2ff;
+
+  --text: #0f172a;
+  --text-soft: #6b7280;
+
+  --border: #e5e7eb;
+  --radius: 14px;
+  --shadow: 0 6px 20px rgba(0,0,0,0.06);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
+/* ---------- RESET ---------- */
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- PAGE LAYOUT ---------- */
+
+.page {
+  margin-left: 240px;
+  padding: 32px;
+  width: calc(100% - 240px);
+}
+
+.page-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+/* ---------- SIDEBAR ---------- */
+
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.sidebar-logo {
+  width: 150px;
+  margin: 0 auto;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-link {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  color: var(--text-soft);
+  font-size: 0.96rem;
+  text-decoration: none;
+  transition: 0.18s ease;
+}
+
+.sidebar-link:hover {
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+
+.sidebar-link.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* ---------- CARDS ---------- */
+
+.card {
+  background: var(--white);
+  padding: 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+/* ---------- FORMS ---------- */
+
+label {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  margin-bottom: 6px;
+  display: block;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-size: 0.95rem;
+  transition: 0.15s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-bg);
+}
+
+button {
+  padding: 11px 18px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: white;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+button:hover {
+  background: var(--primary-soft);
+}
+
+.btn-secondary {
+  background: #f8f8f8;
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: #eee;
+}
+
+/* ---------- TABLES ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th {
+  background: #f8f9fb;
+  padding: 10px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+td {
+  padding: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- MODALS ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(3px);
+  z-index: 40;
+}
+
+.modal {
+  background: var(--white);
+  padding: 28px;
+  width: 850px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  position: relative;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.7rem;
+  cursor: pointer;
+  color: var(--text-soft);
+  position: absolute;
+  right: 20px;
+  top: 14px;
+}
+
+/* ---------- ACTION ICONS ---------- */
+
+.action-icons {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 26px;
+  height: 26px;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.15s;
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-btn.edit svg {
+  stroke: var(--primary);
+}
+
+.icon-btn.edit:hover {
+  background: var(--primary-bg);
+}
+
+.icon-btn.delete svg {
+  stroke: #d11a2a;
+}
+
+.icon-btn.delete:hover {
+  background: #ffe6e6;
+}
+
+/* ---------- TODO LIST (til dashboard) ---------- */
+
+.todo-list {
+  list-style: none;
   padding: 0;
   margin: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+.todo-item:last-child {
+  border-bottom: none;
 }
+
+.todo-checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.todo-checkbox.checked {
+  background: var(--primary);
+}
+
+.todo-checkbox.checked::after {
+  content: "✓";
+  color: white;
+  font-size: 0.8rem;
+  position: absolute;
+  top: 0;
+  left: 4px;
+}
+
+.todo-text.checked {
+  text-decoration: line-through;
+  color: var(--text-soft);
+}
+
+/* ---------- GENERIC BUTTON LINK ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: white;
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.btn:hover {
+  background: var(--primary-soft);
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}
+
+.leads-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.leads-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.leads-toolbar-label {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.leads-toolbar select {
+  width: auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+.leads-toolbar-count {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+/* Slankere tabel styling */
+.leads-table th {
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: #f9fafb;
+}
+
+.leads-table td {
+  vertical-align: middle;
+}
+
+.leads-table select,
+.leads-table textarea {
+  font-size: 0.9rem;
+}
+
+.blocknote-wrapper {
+  height: 100px;        /* ← justér frit (300–500 px er normalt) */
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;      /* holder toolbar og indhold clean */
+  background: white;
+}
+
